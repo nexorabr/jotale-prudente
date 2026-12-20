@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio Jotalê | Salão de beleza em Presidente Prudente</title>
+<meta name="description" content="Cortes, mechas e pedicure no Studio Jotalê, no Centro de Presidente Prudente. Marque seu horário pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300;400;500;600&family=Unna:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--tinta:#16130e;--perola:#e3e1dc;--osso:#f1efeb;--ouro:#d6aa5a;--ouro-c:#6f4f16;--texto:#16130e;--m:20px;--sec:76px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{overflow-x:clip}
+body{background:var(--perola);color:var(--texto);font:400 17px/1.6 "Anek Latin",system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Unna",Georgia,serif;font-weight:400;line-height:1.02}
+.wrap{padding-inline:var(--m);max-width:1240px;margin-inline:auto}
+.sec{padding-block:var(--sec)}
+.rot{font:600 12px/1 "Anek Latin",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro-c);display:block;margin-bottom:18px}
+.escuro{background:var(--tinta);color:#efe9dc}
+.escuro .rot,.topo .rot{color:var(--ouro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--ouro);color:var(--tinta);font:600 15px/1 "Anek Latin",sans-serif;letter-spacing:.06em;text-decoration:none;border:1px solid var(--ouro)}
+.btn.vazado{background:transparent;color:inherit;border-color:currentColor}
+.escuro .btn.vazado,.topo .btn.vazado{color:#efe9dc}
+/* barra */
+.barra{position:sticky;top:0;z-index:20;background:var(--tinta);color:#efe9dc;border-bottom:1px solid rgba(214,170,90,.3)}
+.barra .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.marca{font:italic 700 24px/1 "Unna",serif;text-decoration:none;color:var(--ouro)}
+.barra nav{display:none;gap:28px;font-size:14px;letter-spacing:.05em}
+.barra nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.barra nav a[aria-current]{border-color:var(--ouro)}
+.barra .btn{display:none;min-height:44px;padding:0 18px;font-size:14px}
+/* botão fixo (celular) */
+.fixo{position:fixed;left:16px;right:16px;bottom:14px;z-index:30;min-height:54px;transform:translateY(170%);transition:transform 260ms cubic-bezier(.23,1,.32,1);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.fixo.on{transform:none}
+/* topo */
+.topo{background:var(--tinta);color:#efe9dc;display:grid;grid-template-columns:minmax(0,1fr)}
+.topo-foto{position:relative;order:-1;height:min(112vw,560px);overflow:hidden}
+.topo-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.regua-v{position:absolute;left:0;top:0;bottom:0;width:34px;background-image:repeating-linear-gradient(180deg,var(--ouro) 0 1px,transparent 1px 12px),repeating-linear-gradient(180deg,var(--ouro) 0 2px,transparent 2px 60px);background-size:10px 100%,22px 100%;background-repeat:no-repeat;opacity:.9}
+.topo-txt{padding:44px var(--m) 56px}
+.topo h1{font-size:clamp(52px,15.5vw,92px);font-style:italic;color:#f6efe0}
+.topo h1 b{font-style:normal;font-weight:700;color:var(--ouro)}
+.topo p.sub{margin:22px 0 30px;max-width:30ch;font-size:19px;font-weight:300;color:#e3dccd}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+.nota{display:flex;gap:14px;align-items:baseline;margin-top:34px;padding-top:20px;border-top:1px solid rgba(214,170,90,.35);font-size:15px;color:#d8d0bf}
+.nota strong{font:italic 700 44px/1 "Unna",serif;color:var(--ouro)}
+/* régua */
+.cab{max-width:44ch}
+.cab h2{font-size:clamp(40px,10vw,64px);margin-bottom:16px}
+.cab p{color:#3b362d}
+.cortes{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.corte{--h:280px;position:relative}
+.corte .pic{height:var(--h);background:var(--osso)}
+.corte .pic img{width:100%;height:100%;object-fit:cover}
+.corte .linha{position:absolute;left:0;top:-30px;width:1px;height:30px;background:var(--tinta)}
+.corte h3{font-size:30px;margin:16px 0 6px;font-style:italic}
+.corte .alt{font:600 12px/1.3 "Anek Latin",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ouro-c)}
+.corte p{margin:8px 0 14px;font-size:16px;color:#3b362d}
+.corte a.lk{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ouro-c);padding-bottom:2px;display:inline-block;min-height:28px}
+.c1{--h:280px}.c2{--h:340px}.c3{--h:430px}.c4{--h:520px}
+.penduradas{border-top:2px solid var(--tinta);position:relative;margin-top:40px}
+.penduradas::before{content:"";position:absolute;left:var(--m);right:var(--m);top:0;height:16px;background-image:repeating-linear-gradient(90deg,var(--tinta) 0 1px,transparent 1px 12px);background-size:100% 9px;background-repeat:no-repeat}
+.penduradas .cortes{padding-top:44px}
+/* salão */
+.salao{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.salao .letreiro{border:1px solid rgba(214,170,90,.5);padding:10px}
+.salao .letreiro img{width:100%}
+.salao h2{font-size:clamp(36px,9vw,56px);margin-bottom:20px}
+.frase{font:italic 400 clamp(30px,7.6vw,50px)/1.12 "Unna",serif;color:#f6efe0}
+.salao .fach{margin-top:30px}
+.salao .fach img{width:100%}
+.salao .leg{font-size:14px;color:#bdb4a2;margin-top:10px}
+/* pedicure */
+.pe{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:center}
+.pe .pic{aspect-ratio:4/5;max-height:620px}
+.pe .pic img{width:100%;height:100%;object-fit:cover}
+.pe h2{font-size:clamp(38px,9.5vw,60px);margin-bottom:16px}
+.pe p{max-width:38ch;margin-bottom:26px;color:#3b362d}
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:34px}
+.gal .pic{aspect-ratio:3/4}
+.gal .pic img{width:100%;height:100%;object-fit:cover}
+.gal .larga{grid-column:1/-1}
+.gal .larga .pic{aspect-ratio:16/10}
+/* depoimentos */
+.dep{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:34px}
+.dep figure{border-top:1px solid rgba(214,170,90,.5);padding-top:20px}
+.dep blockquote{font:italic 400 24px/1.3 "Unna",serif;color:#f6efe0}
+.dep figcaption{margin-top:14px;font-size:14px;letter-spacing:.06em;color:#cfc6b3}
+.dep .est{color:var(--ouro);letter-spacing:.2em;font-size:15px;display:block;margin-bottom:10px}
+.escuro h2{font-size:clamp(38px,9.5vw,60px)}
+/* pedido */
+.pedido{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.pedido h2{font-size:clamp(38px,9.5vw,60px);margin-bottom:14px}
+[data-pedido]{background:var(--osso);padding:26px 20px;border:1px solid rgba(22,19,14,.25)}
+[data-pedido] fieldset{border:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+[data-pedido] legend{font:italic 400 28px/1.1 "Unna",serif;margin-bottom:14px;padding:0}
+[data-pedido] fieldset label{display:flex;align-items:center;padding:10px 12px;border:1px solid rgba(22,19,14,.4);background:transparent;font-size:15px;line-height:1.25}
+[data-pedido] label:has(input[type=checkbox]:checked){background:var(--tinta);color:#f6efe0;border-color:var(--tinta)}
+[data-pedido] label:has(:focus-visible){outline:3px solid var(--ouro-c);outline-offset:2px}
+[data-pedido] label[for=det]{display:block;font-size:15px;margin-bottom:6px}
+[data-pedido] input[type=text]{padding:0 12px;border:1px solid rgba(22,19,14,.4);background:#fff;font-family:inherit;color:var(--texto)}
+[data-pedido] [data-msg]{margin:18px 0;padding:14px;border-left:3px solid var(--ouro-c);background:rgba(111,79,22,.08);font-size:15px}
+[data-pedido] .btn{width:100%}
+/* dúvidas */
+.duv{max-width:760px;margin-top:30px}
+details{border-bottom:1px solid rgba(22,19,14,.3)}
+details:first-child{border-top:1px solid rgba(22,19,14,.3)}
+summary{font:italic 400 24px/1.2 "Unna",serif;padding-block:14px}
+details p{padding:0 0 20px;max-width:60ch;color:#3b362d}
+/* horário */
+.hor{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.hor h2{font-size:clamp(38px,9.5vw,60px);margin-bottom:18px}
+.hor dl{display:grid;grid-template-columns:1fr auto;gap:0;max-width:420px}
+.hor dt,.hor dd{padding:11px 0;border-bottom:1px solid rgba(214,170,90,.3)}
+.hor dd{text-align:right}
+.hor address{font-style:normal;margin-bottom:22px;font-size:18px}
+.hor .tel{display:block;font:italic 700 30px/1.2 "Unna",serif;color:var(--ouro);margin-bottom:22px;text-decoration:none}
+footer.rod{background:var(--tinta);color:#a99f8b;font-size:14px;padding:0 var(--m) 96px;border-top:1px solid rgba(214,170,90,.2)}
+footer.rod p{max-width:1240px;margin:0 auto;padding-top:22px}
+@media (min-width:760px){
+ :root{--m:40px;--sec:110px}
+ .gal{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .gal .larga{grid-column:span 2}
+ .gal .larga .pic{aspect-ratio:auto;height:100%}
+ .gal .pic{aspect-ratio:1/1.1}
+ .dep{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
+ .dep blockquote{font-size:27px}
+}
+@media (min-width:900px){
+ .barra nav{display:flex}
+ .barra .btn{display:inline-flex}
+ .fixo{display:none}
+ footer.rod{padding-bottom:34px}
+ .topo{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:calc(100vh - 64px);max-height:900px}
+ .topo-foto{order:0;height:auto}
+ .topo-txt{align-self:center;padding:60px max(var(--m),calc((100vw - 1240px)/2)) 60px max(var(--m),calc((100vw - 1240px)/2))}
+ .topo .topo-in{max-width:560px;margin-left:auto}
+ .cortes{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;align-items:start}
+ .c1{--h:300px}.c2{--h:400px}.c3{--h:520px}.c4{--h:640px}
+ .salao{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+ .pe{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:80px}
+ .pedido{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:70px;align-items:start}
+ .hor{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px}
+}
+</style>
+</head>
+<body>
+<header class="barra">
+ <div class="wrap">
+  <a class="marca" href="#topo">Studio Jotalê</a>
+  <nav aria-label="Seções"><a href="#regua">Cortes</a><a href="#pedicure">Pedicure</a><a href="#galeria">Galeria</a><a href="#horario">Marcar</a><a href="#onde">Onde</a></nav>
+  <a class="btn" data-btn href="#horario">Marcar horário</a>
+ </div>
+</header>
+
+<main id="topo">
+<section class="topo" aria-label="Abertura">
+ <div class="topo-foto"><img src="img/hero.jpg" width="758" height="1200" alt="Cabelo liso e longo visto de costas, contra uma parede clara com listra dourada"><span class="regua-v" aria-hidden="true"></span></div>
+ <div class="topo-txt"><div class="topo-in">
+  <span class="rot" data-abre="0">Studio Jotalê · Centro</span>
+  <h1 data-abre="1">Do curto<br>ao <b>longo.</b></h1>
+  <p class="sub" data-abre="2">Cortes, mechas e pedicure em Presidente Prudente. Escolha o comprimento e marque pelo WhatsApp.</p>
+  <div class="botoes" data-abre="3">
+   <a class="btn" data-btn href="#horario">Monte o seu horário</a>
+   <a class="btn vazado" data-btn href="#regua">Ver os cortes</a>
+  </div>
+  <p class="nota" data-abre="4"><strong>4,8</strong><span>nota no Google, com 167 avaliações</span></p>
+ </div></div>
+</section>
+
+<section class="sec" id="regua">
+ <div class="wrap">
+  <div class="cab"><span class="rot">A régua</span><h2>Cada corte, na sua altura.</h2><p>Do mais curto ao mais comprido, quatro cabelos de quem passou pelo salão. Toque no corte que você quer e já abre a conversa.</p></div>
+ </div>
+ <div class="wrap penduradas">
+  <div class="cortes">
+   <article class="corte c1" data-entra="foto"><span class="linha" aria-hidden="true"></span><div class="pic"><img src="img/curto.jpg" width="1108" height="1200" loading="lazy" alt="Corte curto repicado castanho escuro, visto de costas"></div>
+    <h3>Curto repicado</h3><span class="alt">Na altura da nuca</span><p>Pontas repicadas e movimento, em cabelo castanho escuro.</p><a class="lk" href="https://wa.me/5518976043818?text=Oi%2C%20Studio%20Jotal%C3%AA%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio%20para%20corte%20curto%20repicado." target="_blank" rel="noopener">Quero este</a></article>
+   <article class="corte c2" data-entra="foto"><span class="linha" aria-hidden="true"></span><div class="pic"><img src="img/chanel.jpg" width="1108" height="1200" loading="lazy" alt="Chanel ondulado escuro, visto de costas"></div>
+    <h3>Chanel ondulado</h3><span class="alt">Na altura do ombro</span><p>Chanel com ondas soltas nas pontas, em tom escuro.</p><a class="lk" href="https://wa.me/5518976043818?text=Oi%2C%20Studio%20Jotal%C3%AA%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio%20para%20chanel%20ondulado." target="_blank" rel="noopener">Quero este</a></article>
+   <article class="corte c3" data-entra="foto"><span class="linha" aria-hidden="true"></span><div class="pic"><img src="img/longo.jpg" width="1107" height="1200" loading="lazy" alt="Cabelo longo ondulado com mechas caramelo, visto de costas"></div>
+    <h3>Longo com mechas</h3><span class="alt">Pelo meio das costas</span><p>Ondas longas com mechas caramelo sobre a base escura.</p><a class="lk" href="https://wa.me/5518976043818?text=Oi%2C%20Studio%20Jotal%C3%AA%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio%20para%20cabelo%20longo%20ondulado%20com%20mechas%20caramelo." target="_blank" rel="noopener">Quero este</a></article>
+   <article class="corte c4" data-entra="foto"><span class="linha" aria-hidden="true"></span><div class="pic"><img src="img/liso.jpg" width="1200" height="1167" loading="lazy" alt="Cabelo liso longo até a cintura, visto de costas"></div>
+    <h3>Liso longo</h3><span class="alt">Até a cintura</span><p>Fio liso, brilhante e comprido, com reflexos suaves.</p><a class="lk" href="https://wa.me/5518976043818?text=Oi%2C%20Studio%20Jotal%C3%AA%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio%20para%20cabelo%20liso%20longo." target="_blank" rel="noopener">Quero este</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec escuro" id="salao">
+ <div class="wrap salao">
+  <div>
+   <span class="rot">O salão</span>
+   <h2>No Centro, na Rua Joaquim Nabuco.</h2>
+   <p class="frase" data-palavras>Do corte curto ao cabelo na cintura, cada comprimento tem o seu lugar na régua.</p>
+  </div>
+  <div>
+   <div class="letreiro" data-entra="foto"><div class="pic"><img src="img/letreiro.jpg" width="830" height="470" loading="lazy" alt="Letreiro dourado Studio Jotalê na fachada preta"></div></div>
+   <div class="fach" data-entra="sobe"><img src="img/fachada.jpg" width="1200" height="900" loading="lazy" alt="Fachada preta do Studio Jotalê em prédio comercial, vista da rua"><p class="leg">Rua Joaquim Nabuco, 729.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="pedicure">
+ <div class="wrap pe">
+  <div data-entra="foto"><div class="pic"><img src="img/pe.jpg" width="1008" height="1200" loading="lazy" alt="Unhas do pé em esmalte branco, uma delas com pedrinhas coloridas"></div></div>
+  <div>
+   <span class="rot">Nos pés</span>
+   <h2>Pedicure em branco, com pedrinha.</h2>
+   <p>Esmalte branco e, na unha do dedão, pedrinhas coloridas aplicadas uma a uma. Conte o que você imagina e a gente combina.</p>
+   <a class="btn" data-btn href="https://wa.me/5518976043818?text=Oi%2C%20Studio%20Jotal%C3%AA%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio%20para%20pedicure%20com%20pedrinha." target="_blank" rel="noopener">Marcar pedicure</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec escuro" id="galeria">
+ <div class="wrap">
+  <div class="cab"><span class="rot">Galeria</span><h2>De perto.</h2></div>
+  <div class="gal">
+   <div class="larga" data-entra="foto"><div class="pic"><img src="img/g6.jpg" width="1200" height="867" loading="lazy" alt="Ondas longas com mechas caramelo, de costas"></div></div>
+   <div data-entra="foto"><div class="pic"><img src="img/g1.jpg" width="800" height="800" loading="lazy" alt="Repicado do corte curto, de perto"></div></div>
+   <div data-entra="foto"><div class="pic"><img src="img/pe.jpg" loading="lazy" alt="Pedicure branca com pedrinhas" style="object-position:75% 78%"></div></div>
+   <div data-entra="foto"><div class="pic"><img src="img/g4.jpg" width="900" height="900" loading="lazy" alt="Ondas do chanel, de perto"></div></div>
+   <div data-entra="foto"><div class="pic"><img src="img/g2.jpg" width="1000" height="1000" loading="lazy" alt="Mechas caramelo na parte de cima do cabelo"></div></div>
+   <div class="larga" data-entra="foto"><div class="pic"><img src="img/g5.jpg" width="1000" height="800" loading="lazy" alt="Raiz do cabelo liso contra a parede clara com listras douradas"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec escuro" id="depoimentos" style="padding-top:0">
+ <div class="wrap" style="border-top:1px solid rgba(214,170,90,.35);padding-top:var(--sec)">
+  <span class="rot">No Google</span>
+  <h2>Quem deu 5 estrelas.</h2>
+  <div class="dep">
+   <figure><span class="est" aria-hidden="true">★★★★★</span><blockquote>Fui muito bem atendida desde a recepção, com muita atenção e simpatia. Fiz minhas sobrancelhas com a profissional Nayandra, e o resultado ficou maravilhoso!</blockquote><figcaption>Camila D., no Google</figcaption></figure>
+   <figure><span class="est" aria-hidden="true">★★★★★</span><blockquote>Foi a minha primeira vez com cabelo bem curto, ou seja, eu tinha medo de não gostar, mas foi ao contrário, eu achei que fiquei jovem novamente, até meus amigos gostaram.</blockquote><figcaption>Dáfne, no Google</figcaption></figure>
+   <figure><span class="est" aria-hidden="true">★★★★★</span><blockquote>O Melhor Salão da Cidade, Rapidez e praticidade é lá.</blockquote><figcaption>Julia S., no Google</figcaption></figure>
+   <figure><span class="est" aria-hidden="true">★★★★★</span><blockquote>Fui muito bem atendido! Os profissionais são excelentes, muito educados e atenciosos. O atendimento foi ótimo, e o serviço ficou muito bom.</blockquote><figcaption>Samuel P., no Google</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="horario">
+ <div class="wrap pedido">
+  <div data-entra="sobe">
+   <span class="rot">Marque</span>
+   <h2>Monte o seu horário.</h2>
+   <p style="max-width:34ch;color:#3b362d">Marque o que você quer fazer. A mensagem já fica escrita e vai direto para o WhatsApp do salão.</p>
+  </div>
+  <form data-pedido="5518976043818" data-oi="Oi, Studio Jotalê! Vim pelo site e quero" data-verbo="marcar" data-vazio="marcar um horário" data-fim="Quais horários vocês têm?">
+   <fieldset><legend>O que vai ser?</legend>
+    <label><input type="checkbox" value="corte curto repicado">Corte curto repicado</label>
+    <label><input type="checkbox" value="chanel ondulado">Chanel ondulado</label>
+    <label><input type="checkbox" value="mechas em cabelo longo">Mechas no cabelo longo</label>
+    <label><input type="checkbox" value="cabelo liso longo">Liso longo</label>
+    <label><input type="checkbox" value="pedicure com pedrinha">Pedicure com pedrinha</label>
+    <label><input type="checkbox" value="sobrancelha">Sobrancelha</label>
+   </fieldset>
+   <label for="det">Algum detalhe? (opcional)</label>
+   <input id="det" type="text" maxlength="160" placeholder="Dia da semana, melhor horário">
+   <p data-msg aria-live="polite">Oi, Studio Jotalê! Vim pelo site e quero marcar um horário.</p>
+   <a class="btn" data-btn data-envia href="https://wa.me/5518976043818" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+  </form>
+ </div>
+</section>
+
+<section class="sec" id="duvidas" style="padding-top:0">
+ <div class="wrap">
+  <span class="rot">Dúvidas</span>
+  <h2 style="font-size:clamp(38px,9.5vw,60px)">Antes de marcar.</h2>
+  <div class="duv">
+   <details><summary>Como faço para marcar?</summary><p>Escolha o que quer em "Monte o seu horário" e envie pelo WhatsApp, ou chame direto no (18) 97604-3818.</p></details>
+   <details><summary>Quanto custa?</summary><p>Os valores a gente passa na conversa, pelo WhatsApp.</p></details>
+   <details><summary>Qual o horário de funcionamento?</summary><p>De segunda a sexta, das 8h às 18h. Sábado, das 8h às 17h. Domingo fechado.</p></details>
+   <details><summary>Onde fica o salão?</summary><p>Rua Joaquim Nabuco, 729, no Centro de Presidente Prudente.</p></details>
+   <details><summary>Que serviços vocês fazem?</summary><p>Nas fotos e nas avaliações aparecem cortes curtos e médios, cabelos longos com mechas, pedicure e sobrancelha. Para qualquer outro serviço, pergunte no WhatsApp.</p></details>
+   <details><summary>Preciso de hora marcada?</summary><p>Pergunte no WhatsApp quais horários estão livres.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec escuro" id="onde">
+ <div class="wrap hor">
+  <div>
+   <span class="rot">Horário e endereço</span>
+   <h2>Venha nos ver.</h2>
+   <address>Rua Joaquim Nabuco, 729<br>Centro, Presidente Prudente · SP<br>CEP 19010-071</address>
+   <a class="tel" href="tel:+5518976043818">(18) 97604-3818</a>
+   <div class="botoes"><a class="btn" data-btn href="https://wa.me/5518976043818?text=Oi%2C%20Studio%20Jotal%C3%AA%21%20Vim%20pelo%20site%20e%20quero%20marcar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+   <a class="btn vazado" data-btn href="https://maps.google.com/?cid=602818828425767439" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  </div>
+  <dl>
+   <dt>Segunda a sexta</dt><dd>08:00 – 18:00</dd>
+   <dt>Sábado</dt><dd>08:00 – 17:00</dd>
+   <dt>Domingo</dt><dd>Fechado</dd>
+  </dl>
+ </div>
+</section>
+</main>
+<footer class="rod"><p>Studio Jotalê · Rua Joaquim Nabuco, 729 · Centro, Presidente Prudente · SP</p></footer>
+<a class="btn fixo" data-btn href="#horario" aria-label="Marcar horário">Marcar horário</a>
+<script src="kit.js" defer></script>
+<script>
+(function(){var f=document.querySelector('.fixo');function t(){f.classList.toggle('on',scrollY>700)}addEventListener('scroll',t,{passive:true});t()})();
+</script>
+</body>
+</html>
